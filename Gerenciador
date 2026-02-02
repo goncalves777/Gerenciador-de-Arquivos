@@ -1,0 +1,16 @@
+from pathlib import Path
+
+def pedir_caminho (): #Essa função é responsável por pedir o caminho da pasta desejada
+    caminho = input("Digite o caminho da pasta que deseja organizar:")
+    pasta_destino = Path(caminho) #a pasta_destino é a variável que armazena o valor do Path. O Path é a classe que está convertendo o argumento (caminho)
+    for item in pasta_destino.iterdir():
+        
+        if item.exists() and item.suffix == ".txt":
+            pasta_textos = pasta_destino / "Arquivos de Textos"
+            pasta_textos.mkdir(exist_ok=True)
+            item.rename (pasta_textos / item.name)
+      
+    return Path(caminho) #Utilizo o return nessa função porque vou utilizar a informação dela futuramente por isso o "return"
+    
+
+pedir_caminho()
